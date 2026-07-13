@@ -1,0 +1,10 @@
+---
+# SSH connection settings (storage server ke liye)
+ansible_user: vivek-thakur
+ansible_ssh_private_key_file: ~/.ssh/id_rsa
+
+# vCenter connection settings
+vcenter_hostname: 192.168.1.60
+vcenter_username: administrator@vsphere.local
+vcenter_password: "YOUR_VCENTER_PASSWORD"
+vcenter_validate_certs: false
