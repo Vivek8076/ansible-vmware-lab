@@ -1,0 +1,20 @@
+---
+- name: Storage Server - System Info
+  hosts: storage
+  gather_facts: false
+  tasks:
+    - name: Check disk space
+      command: df -h
+      register: disk_info
+
+    - name: Show disk space
+      debug:
+        var: disk_info.stdout_lines
+
+    - name: Check uptime
+      command: uptime
+      register: uptime_info
+
+    - name: Show uptime
+      debug:
+        var: uptime_info.stdout

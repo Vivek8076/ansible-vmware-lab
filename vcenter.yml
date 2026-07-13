@@ -1,0 +1,16 @@
+---
+- name: vCenter Info
+  hosts: vcenter
+  gather_facts: false
+  tasks:
+    - name: Get datacenter info
+      community.vmware.vmware_datacenter_info:
+        hostname: "{{ inventory_hostname }}"
+        username: "administrator@vsphere.local"
+        password: "Root@123"
+        validate_certs: false
+      register: dc_facts
+
+    - name: Show datacenter info
+      debug:
+        var: dc_facts

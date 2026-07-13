@@ -1,0 +1,29 @@
+---
+- name: VM Clone
+  hosts: vcenter
+  gather_facts: false
+  vars:
+    vcenter_hostname: "192.168.1.60"
+    vcenter_username: "administrator@vsphere.local"
+    vcenter_password: "Root@123"
+    source_vm: "VM-1 (Host1)"
+    new_vm_name: "VM-Clone-Test"
+    dc_name: "Datacenter-1"
+
+  tasks:
+    - name: Clone VM
+      community.vmware.vmware_guest:
+        hostname: "{{ vcenter_hostname }}"
+        username: "{{ vcenter_username }}"
+        password: "{{ vcenter_password }}"
+        validate_certs: false
+        datacenter: "{{ dc_name }}"
+        name: "{{ new_vm_name }}"
+        template: "{{ source_vm }}"
+        folder: "/Datacenter-1/vm"
+        state: present
+      register: clone_result
+
+    - name: Show clone result
+      debug:
+        var: clone_result

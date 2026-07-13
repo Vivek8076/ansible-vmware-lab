@@ -1,0 +1,20 @@
+---
+- name: ESXi Hosts - System Info
+  hosts: esxi_hosts
+  gather_facts: false
+  tasks:
+    - name: Check host uptime
+      command: esxcli system stats uptime get
+      register: esxi_uptime
+
+    - name: Show uptime
+      debug:
+        var: esxi_uptime.stdout
+
+    - name: List running VMs
+      command: esxcli vm process list
+      register: vm_list
+
+    - name: Show VM list
+      debug:
+        var: vm_list.stdout_lines

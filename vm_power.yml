@@ -1,0 +1,27 @@
+---
+- name: VM Power Control
+  hosts: vcenter
+  gather_facts: false
+  vars:
+    vcenter_hostname: "192.168.1.60"
+    vcenter_username: "administrator@vsphere.local"
+    vcenter_password: "Root@123"
+    vm_name: "VM-1 (Host1)"
+    dc_name: "Datacenter-1"
+    desired_state: "powered-on"   # isko "powered-off" karke VM band bhi kar sakte ho
+
+  tasks:
+    - name: Set VM power state
+      community.vmware.vmware_guest_powerstate:
+        hostname: "{{ vcenter_hostname }}"
+        username: "{{ vcenter_username }}"
+        password: "{{ vcenter_password }}"
+        validate_certs: false
+        datacenter: "{{ dc_name }}"
+        name: "{{ vm_name }}"
+        state: "{{ desired_state }}"
+      register: power_result
+
+    - name: Show result
+      debug:
+        var: power_result
